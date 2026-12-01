@@ -92,10 +92,20 @@ public final class FreeLookHack extends Hack implements UpdateListener
 			{
 				active = true;
 				prevCameraType = mc.options.getCameraType();
-				mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
 				yaw = targetYaw = mc.player.getYRot();
 				pitch = targetPitch = mc.player.getXRot();
-				currentDistance = 0.0F;
+				if(prevCameraType == CameraType.THIRD_PERSON_BACK)
+				{
+					CameraDistanceHack cameraDistance =
+						WURST.getHax().cameraDistanceHack;
+					currentDistance = cameraDistance.isEnabled()
+						? cameraDistance.getDistance()
+						: 4.0F * mc.player.getScale();
+				}else
+				{
+					mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+					currentDistance = 0.0F;
+				}
 			}
 		}else
 		{
