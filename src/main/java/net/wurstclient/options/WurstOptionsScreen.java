@@ -48,12 +48,12 @@ public class WurstOptionsScreen extends Screen
 		addRenderableWidget(
 			Button
 				.builder(
-					Component.literal("Wurst Lite Pack via vanillatweaks.net: "
+					Component.literal("Wurst Lite Pack via Vanilla Tweaks: "
 						+ (wurstLitePackOtf.isPackActive() ? "ON" : "OFF")),
 					b -> {
 						wurstLitePackOtf.togglePack();
 						b.setMessage(Component
-							.literal("Wurst Lite Pack via vanillatweaks.net: "
+							.literal("Wurst Lite Pack via Vanilla Tweaks: "
 								+ (wurstLitePackOtf.isPackActive() ? "ON"
 									: "OFF")));
 					})

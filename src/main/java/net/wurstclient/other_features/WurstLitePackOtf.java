@@ -23,12 +23,12 @@ public final class WurstLitePackOtf extends OtherFeature
 	private static final String PACK_ID_PREFIX = "wurst:default_pack";
 	
 	private final CheckboxSetting enabled =
-		new CheckboxSetting("Wurst Lite Pack via vanillatweaks.net", false);
+		new CheckboxSetting("Wurst Lite Pack via Vanilla Tweaks", false);
 	
 	public WurstLitePackOtf()
 	{
 		super("WurstLitePack",
-			"Enables the built-in Wurst Lite resource pack created with vanillatweaks.net.");
+			"Enables the built-in Wurst Lite resource pack created with Vanilla Tweaks.");
 		addSetting(enabled);
 	}
 	
