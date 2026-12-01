@@ -23,6 +23,16 @@ public final class ClickGuiScreen extends Screen
 	{
 		super(net.minecraft.network.chat.Component.literal(""));
 		this.gui = gui;
+		this.gui.onOpen();
+	}
+	
+	@Override
+	protected void init()
+	{
+		super.init();
+		if(net.wurstclient.WurstClient.INSTANCE.getHax().clickGuiHack
+			.areAnimationsEnabled())
+			gui.applyFixedLayout();
 	}
 	
 	@Override
@@ -35,13 +45,19 @@ public final class ClickGuiScreen extends Screen
 	public void render(GuiGraphics context, int mouseX, int mouseY,
 		float partialTicks)
 	{
-		context.fill(0, 0, this.width, this.height, 0x75000000);
+		float progress = gui.getAnimationProgress();
+		int bgAlpha = Math.round(0x75 * progress);
+		if(bgAlpha > 0)
+			context.fill(0, 0, this.width, this.height, bgAlpha << 24);
+		
 		gui.render(context, mouseX, mouseY, partialTicks);
 		
 		net.minecraft.client.gui.Font tr = this.minecraft.font;
+		int textTargetY = this.height - tr.lineHeight - 5;
+		int textOffsetY = Math.round((tr.lineHeight + 11) * (1.0F - progress));
 		context.drawString(tr,
 			"Wurst Client by Alexander01998 - Wurst Lite by alfredsaveron", 5,
-			this.height - tr.lineHeight - 5, 0x80FFFFFF, false);
+			textTargetY + textOffsetY, 0x80FFFFFF, false);
 		
 		if(net.wurstclient.WurstClient.INSTANCE.getOtfs().wurstLogoOtf
 			.isShowInGui())
@@ -49,15 +65,28 @@ public final class ClickGuiScreen extends Screen
 			int logoWidth = 115;
 			int logoHeight = 71;
 			int x = this.width - logoWidth - 5;
-			int y = this.height - logoHeight - 5;
-			context.blit(WURST_LOGO_TEXTURE, x, y, logoWidth, logoHeight, 0.0F,
-				0.0F, 574, 356, 574, 356);
+			int logoTargetY = this.height - logoHeight - 5;
+			int logoOffsetY = Math.round((logoHeight + 11) * (1.0F - progress));
+			context.blit(WURST_LOGO_TEXTURE, x, logoTargetY + logoOffsetY,
+				logoWidth, logoHeight, 0.0F, 0.0F, 574, 356, 574, 356);
 		}
+		
+		gui.renderConfirmationModal(context, mouseX, mouseY);
 	}
 	
 	@Override
 	public boolean keyPressed(int keyCode, int scanCode, int modifiers)
 	{
+		if(gui.isConfirmModalOpen())
+		{
+			if(keyCode == org.lwjgl.glfw.GLFW.GLFW_KEY_ESCAPE)
+				gui.cancelEnableAnimations();
+			else if(keyCode == org.lwjgl.glfw.GLFW.GLFW_KEY_ENTER
+				|| keyCode == org.lwjgl.glfw.GLFW.GLFW_KEY_KP_ENTER)
+				gui.acceptEnableAnimations();
+			return true;
+		}
+		
 		if(net.wurstclient.clickgui.components.FeatureBindButton.currentlyBinding != null)
 		{
 			net.wurstclient.clickgui.components.FeatureBindButton.currentlyBinding
@@ -78,6 +107,9 @@ public final class ClickGuiScreen extends Screen
 	@Override
 	public boolean charTyped(char chr, int modifiers)
 	{
+		if(gui.isConfirmModalOpen())
+			return true;
+		
 		if(net.wurstclient.clickgui.components.FeatureBindButton.currentlyBinding != null)
 			return true;
 		

@@ -55,7 +55,7 @@ public class CheckboxSetting extends Setting implements CheckboxLock
 		return checkedByDefault;
 	}
 	
-	public final void setChecked(boolean checked)
+	public void setChecked(boolean checked)
 	{
 		if(isLocked())
 			return;
