@@ -47,7 +47,7 @@ public final class ClickGui
 	
 	private static final WurstClient WURST = WurstClient.INSTANCE;
 	private static final Minecraft MC = WurstClient.MC;
-	private static final float ANIM_DURATION_MS = 420.0F;
+	private static final float ANIM_DURATION_MS = 650.0F;
 	private static final int MODAL_WIDTH = 260;
 	private static final int MODAL_HEIGHT = 96;
 	
