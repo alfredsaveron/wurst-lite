@@ -85,7 +85,7 @@ jobs:
         git push
 
     - name: Trigger CI
-      uses: Wurst-Imperium/dispatch-and-wait@v1
+      uses: Wurst-Imperium/dispatch-and-wait@v2
       with:
         token: ${{ github.token }}
         owner: ${{ github.repository_owner }}

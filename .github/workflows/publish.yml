@@ -107,7 +107,7 @@ jobs:
 
     - name: Trigger website update
       if: ${{ inputs.update_website }}
-      uses: Wurst-Imperium/dispatch-and-wait@v1
+      uses: Wurst-Imperium/dispatch-and-wait@v2
       with:
         token: ${{ secrets.WURSTCLIENT_NET_PUBLISH_TOKEN }}
         owner: Wurst-Imperium
